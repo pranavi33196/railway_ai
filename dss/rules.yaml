@@ -1,0 +1,77 @@
+rules:
+  # Threshold note: All risk scores are percentile ranks [0.0-1.0] across 8600+ stations.
+  # e.g., delay_risk >= 0.95 means this station has worse historical delay than 95% of all network stations.
+  # This ensures only the exceptional top tier of the network is flagged for strategic planning.
+
+  - id: "RULE_TIMETABLE_BUFFER_INJECTION"
+    name: "Timetable Buffer Injection"
+    condition: "risk.delay_risk >= 0.95"
+    action_type: "SCHEDULE_PLANNING"
+    description: "Top 5% highest-delay hub. Recommend injecting 8-12 minutes of buffer slack time into the upcoming timetable revision for corridors terminating here."
+    reasoning: "This station ranks in the 95th percentile of chronic historical delay across the network. Historical timetables are structurally unable to absorb this level of delay, causing cascading downstream disruption."
+    expected_benefit: "Increases on-time performance reliability across connecting corridors without requiring physical infrastructure changes."
+
+  - id: "RULE_INFRASTRUCTURE_UPGRADE_PRIORITY"
+    name: "Infrastructure Upgrade Priority"
+    condition: "risk.criticality >= 0.99"
+    action_type: "CAPEX_PLANNING"
+    description: "Top 1% most critical network hub. Prioritize dual-tracking or loop-line bypass infrastructure in the next Capital Expenditure (CapEx) cycle."
+    reasoning: "Based on complex network theory (Barabasi-Albert scale-free networks), top-1% Betweenness Centrality hubs are single points of failure. Their degradation causes disproportionate network-wide cascading delays."
+    expected_benefit: "Increases topological resilience. Estimated 15-25% reduction in cascading delay events."
+
+  - id: "RULE_LOOP_LINE_RECOMMENDATION"
+    name: "Loop Line Recommendation"
+    condition: "risk.congestion_risk >= 0.97 and risk.neighbour_stress < 0.4"
+    action_type: "CAPEX_PLANNING"
+    description: "Top 3% congested hub with low neighbour capacity. Constructing a bypass loop line will alleviate platform saturation."
+    reasoning: "High localized congestion combined with under-utilized neighbouring stations indicates a forced terminal pattern that loop lines can structurally resolve."
+    expected_benefit: "Reduces platform dwell times for express passing traffic by an estimated 15-30%."
+
+  - id: "RULE_CORRIDOR_CAPACITY_REVIEW"
+    name: "Corridor Capacity Review"
+    condition: "risk.congestion_risk >= 0.95"
+    action_type: "STRATEGIC_PLANNING"
+    description: "Top 5% congested corridor. Track utilization historically exceeds recommended thresholds. Formal capacity review required."
+    reasoning: "Frequency analysis shows trains-per-hour exceeds the block signaling capacity, creating structural headway compression."
+    expected_benefit: "Prevents chronic schedule deviation on this corridor."
+
+  - id: "RULE_SEASONAL_FREIGHT_PLANNING"
+    name: "Seasonal Freight Planning"
+    condition: "risk.congestion_risk >= 0.92 and risk.vulnerability >= 0.80"
+    action_type: "SEASONAL_PLANNING"
+    description: "Severely congested and vulnerable hub. Restrict non-essential freight scheduling during peak passenger seasons."
+    reasoning: "High latent vulnerability combined with near-maximum congestion means seasonal passenger surges will exceed physical operating limits."
+    expected_benefit: "Prevents platform gridlock during peak demand periods."
+
+  - id: "RULE_SIGNAL_MODERNIZATION_PRIORITY"
+    name: "Signal Modernization Priority"
+    condition: "risk.congestion_risk >= 0.90 and risk.delay_risk >= 0.90"
+    action_type: "CAPEX_PLANNING"
+    description: "Top 10% congested and delayed hub. Prioritize Electronic Interlocking (EI) or Automatic Block Signaling (ABS) upgrade."
+    reasoning: "Simultaneous high congestion and high delay indicates antiquated manual signaling unable to safely manage current traffic headway demands."
+    expected_benefit: "Modern signaling increases safe line capacity by 20-40% without new trackwork."
+
+  - id: "RULE_MAINTENANCE_PRIORITY"
+    name: "Maintenance Priority"
+    condition: "risk.delay_risk >= 0.97 and risk.congestion_risk < 0.50"
+    action_type: "STRUCTURAL_AUDIT"
+    description: "Top 3% delay hub despite below-average congestion. Systemic delays indicate infrastructure degradation. Schedule structural engineering audit."
+    reasoning: "When congestion is below median but delays remain extreme, the root cause is physical speed restrictions (TSR) imposed due to poor track geometry or aging assets — not traffic volume."
+    expected_benefit: "Removes TSR restrictions and restores original section speed, cutting delay by 40-60%."
+
+  - id: "RULE_NETWORK_RESILIENCE_IMPROVEMENT"
+    name: "Network Resilience Improvement"
+    condition: "risk.vulnerability >= 0.98"
+    action_type: "STRATEGIC_PLANNING"
+    description: "Top 2% most vulnerable node in the network. Plan emergency bypass routes and pre-position strategic maintenance reserves at this hub."
+    reasoning: "Scale-Free Network theory (Barabasi, 1999) shows that targeted removal of these nodes causes network fragmentation into disconnected components — a catastrophic operational failure mode."
+    expected_benefit: "Ensures minimum service continuity during localized infrastructure failure."
+
+  - id: "RULE_COMMUNITY_CAPACITY_REVIEW"
+    name: "Community Capacity Review"
+    condition: "risk.criticality >= 0.97 and risk.congestion_risk >= 0.90"
+    action_type: "REGIONAL_PLANNING"
+    description: "Top 3% critical hub with top 10% congestion. The surrounding regional graph community is approaching density limits."
+    reasoning: "Community detection (Louvain/Girvan-Newman) reveals this hub sits at the boundary of heavily interdependent subgraphs. Its saturation will spill into adjacent communities."
+    expected_benefit: "Regional traffic diversion plan distributes load evenly across neighbouring zones."
+

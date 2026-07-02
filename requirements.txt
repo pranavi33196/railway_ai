@@ -1,0 +1,29 @@
+# Core data & ML (Phases 2-7, 10)
+numpy==2.2.6
+pandas==2.2.3
+scikit-learn==1.6.1
+
+# Graph analysis (Phases 3-4, 6-7)
+networkx==3.4.2
+
+# Deep learning & GNN (Phases 6-7)
+# Install PyTorch first for your platform: https://pytorch.org/get-started/locally/
+torch==2.6.0
+# PyG wheels depend on your torch/CUDA build. After torch is installed, use:
+#   pip install torch-geometric -f https://data.pyg.org/whl/torch-2.6.0+cpu.html
+# Replace +cpu with +cu124 (or your CUDA version) when using GPU.
+torch-geometric==2.6.1
+
+# Dashboard (Phase 9)
+streamlit==1.42.2
+
+# Visualization (Phases 9-10)
+matplotlib==3.10.1
+seaborn==0.13.2
+
+# Configuration & environment (Phase 1+)
+python-dotenv==1.1.0
+PyYAML==6.0.2
+
+# Testing
+pytest==8.3.5
